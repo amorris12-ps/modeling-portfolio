@@ -1,0 +1,407 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.M. Rise | Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Gallery layout */
+        .portfolio-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 70px;
+        }
+
+        .portfolio-category {
+            margin-bottom: 60px;
+        }
+
+        .portfolio-category > h2,
+        .portfolio-category > p {
+            text-align: center;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .portfolio-item {
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            text-align: left;
+            cursor: pointer;
+            background: #190f1e;
+            border: 1px solid #6b3485;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(157, 85, 200, 0.25);
+        }
+
+        .portfolio-item img {
+            display: block;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            display: block;
+            padding: 14px;
+            color: #ffd447;
+            font-weight: bold;
+        }
+
+        /* Pop-out image viewer */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.92);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 1000px;
+            max-height: 90vh;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            display: block;
+            max-width: 100%;
+            max-height: 78vh;
+            margin: auto;
+            object-fit: contain;
+            border: 2px solid #6b3485;
+            border-radius: 8px;
+        }
+
+        .lightbox-caption {
+            margin-top: 14px;
+            color: #ffd447;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            border: 0;
+            background: transparent;
+            color: white;
+            font-size: 42px;
+            cursor: pointer;
+        }
+
+        .lightbox-close:focus-visible,
+        .portfolio-item:focus-visible {
+            outline: 3px solid #ffd447;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 700px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .portfolio-item img {
+                height: 210px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">A.M. <span>RISE</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Gallery Header -->
+    <header class="gallery-header">
+        <p class="eyebrow">MY CREATIVE WORLD</p>
+        <h1>My <span>Portfolio</span></h1>
+        <p>Modeling, photography, and creative projects.</p>
+    </header>
+
+   
+
+
+<main class="portfolio-page">
+
+  <!-- BRAND -->
+  <section class="portfolio-category">
+    <h2>Brand <span>&amp; Campaigns</span></h2>
+    <p>Commercial campaigns and promotional modeling.</p>
+
+    <div class="portfolio-grid">
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/brand1.jpg"
+        data-caption="Brand Campaign | Photographer: Marcus Bennett">
+        <img src="Images/brand1.jpg" alt="Brand campaign">
+        <span class="image-caption">Brand Campaign</span>
+        <span class="photo-credit">Marcus Bennett</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/brand2.jpg"
+        data-caption="Commercial Shoot | Photographer: Marcus Bennett">
+        <img src="Images/brand2.jpg" alt="Commercial modeling">
+        <span class="image-caption">Commercial Shoot</span>
+        <span class="photo-credit">Marcus Bennett</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/brand3.jpg"
+        data-caption="Promotional Campaign | Photographer: Marcus Bennett">
+        <img src="Images/brand3.jpg" alt="Promotional campaign">
+        <span class="image-caption">Promotional Campaign</span>
+        <span class="photo-credit">Marcus Bennett</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/brand4.jpg"
+        data-caption="Brand Editorial | Photographer: Marcus Bennett">
+        <img src="Images/brand4.jpg" alt="Brand editorial">
+        <span class="image-caption">Brand Editorial</span>
+        <span class="photo-credit">Marcus Bennett</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PORTRAIT -->
+  <section class="portfolio-category">
+    <h2>Portrait <span>Photography</span></h2>
+    <p>Studio portraits, headshots, and personal expression.</p>
+
+    <div class="portfolio-grid">
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/portrait.jpg"
+        data-caption="Studio Portrait | Photographer: Jordan Blake">
+        <img src="Images/portrait.jpg" alt="Studio portrait">
+        <span class="image-caption">Studio Portrait</span>
+        <span class="photo-credit">Jordan Blake</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/portrait2.jpg"
+        data-caption="Portrait Session | Photographer: Jordan Blake">
+        <img src="Images/portrait2.jpg" alt="Portrait session">
+        <span class="image-caption">Portrait Session</span>
+        <span class="photo-credit">Jordan Blake</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/portrait3.jpg"
+        data-caption="Creative Portrait | Photographer: Jordan Blake">
+        <img src="Images/portrait3.jpg" alt="Creative portrait">
+        <span class="image-caption">Creative Portrait</span>
+        <span class="photo-credit">Jordan Blake</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- FASHION -->
+  <section class="portfolio-category">
+    <h2>Fashion <span>&amp; Editorial</span></h2>
+    <p>Fashion styling, personal style, and editorial concepts.</p>
+
+    <div class="portfolio-grid">
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/fashion.jpg"
+        data-caption="Fashion Editorial | Photographer: Cameron Ellis">
+        <img src="Images/fashion.jpg" alt="Fashion editorial">
+        <span class="image-caption">Fashion Editorial</span>
+        <span class="photo-credit">Cameron Ellis</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/fashion2.jpg"
+        data-caption="Fashion Collection | Photographer: Cameron Ellis">
+        <img src="Images/fashion2.jpg" alt="Fashion collection">
+        <span class="image-caption">Fashion Collection</span>
+        <span class="photo-credit">Cameron Ellis</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/fashion3.jpg"
+        data-caption="Streetwear Fashion | Photographer: Cameron Ellis">
+        <img src="Images/fashion3.jpg" alt="Streetwear fashion">
+        <span class="image-caption">Streetwear Fashion</span>
+        <span class="photo-credit">Cameron Ellis</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/fashion4.JPG"
+        data-caption="Fashion Portrait | Photographer: Cameron Ellis">
+        <img src="Images/fashion4.JPG" alt="Fashion portrait">
+        <span class="image-caption">Fashion Portrait</span>
+        <span class="photo-credit">Cameron Ellis</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- LIFESTYLE -->
+  <section class="portfolio-category">
+    <h2>Lifestyle <span>Photography</span></h2>
+    <p>Everyday moments, outdoor settings, and natural expressions.</p>
+
+    <div class="portfolio-grid">
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/lifestyle.jpg"
+        data-caption="Lifestyle Session | Photographer: Taylor Morgan">
+        <img src="Images/lifestyle.jpg" alt="Lifestyle modeling">
+        <span class="image-caption">Lifestyle Session</span>
+        <span class="photo-credit">Taylor Morgan</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/lifestyle2.jpg"
+        data-caption="Lifestyle Portrait | Photographer: Taylor Morgan">
+        <img src="Images/lifestyle2.jpg" alt="Lifestyle portrait">
+        <span class="image-caption">Lifestyle Portrait</span>
+        <span class="photo-credit">Taylor Morgan</span>
+      </button>
+
+      <button class="portfolio-item" type="button"
+        data-full="Images/lifestyle3.jpg"
+        data-caption="Outdoor Lifestyle | Photographer: Taylor Morgan">
+        <img src="Images/lifestyle3.jpg" alt="Outdoor lifestyle">
+        <span class="image-caption">Outdoor Lifestyle</span>
+        <span class="photo-credit">Taylor Morgan</span>
+      </button>
+
+    </div>
+  </section>
+
+</main>
+
+
+    <!-- Image Pop-Out Viewer -->
+    <div class="lightbox" id="lightbox"
+         role="dialog" aria-modal="true"
+         aria-label="Enlarged portfolio image">
+
+        <button class="lightbox-close" id="lightboxClose"
+                type="button" aria-label="Close enlarged image">
+            &times;
+        </button>
+
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="index.html" class="logo">A.M. <span>RISE</span></a>
+        <p>Creativity. Individuality. Authenticity.</p>
+        <p class="copyright">&copy; 2026 A.M. Rise. All rights reserved.</p>
+    </footer>
+
+    <!-- Image Viewer Functionality -->
+    <script>
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxCaption = document.getElementById("lightboxCaption");
+        const closeButton = document.getElementById("lightboxClose");
+        const galleryItems = document.querySelectorAll(".portfolio-item");
+
+        let previousFocus = null;
+
+        galleryItems.forEach(function(item) {
+            item.addEventListener("click", function() {
+                const imagePath = item.dataset.full;
+                const caption = item.dataset.caption;
+                const thumbnail = item.querySelector("img");
+
+                previousFocus = item;
+                lightboxImage.src = imagePath;
+                lightboxImage.alt = thumbnail.alt;
+                lightboxCaption.textContent = caption;
+
+                lightbox.classList.add("open");
+                document.body.style.overflow = "hidden";
+                closeButton.focus();
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            lightboxImage.src = "";
+            document.body.style.overflow = "";
+
+            if (previousFocus) {
+                previousFocus.focus();
+            }
+        }
+
+        closeButton.addEventListener("click", closeLightbox);
+
+        lightbox.addEventListener("click", function(event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && lightbox.classList.contains("open")) {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+</html>
+```
